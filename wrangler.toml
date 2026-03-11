@@ -1,0 +1,26 @@
+name = "agentic-publisher"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+
+[triggers]
+# Publicación: 9h, 12h, 15h, 18h ART (UTC-3) | Chequeo token: 8h UTC diario
+crons = ["0 12,15,18,21 * * *", "0 8 * * *"]
+
+[[kv_namespaces]]
+binding = "PUBLISHED_POSTS"
+id = "c95452e86c524542a3f45767c736162c"
+# Crear con: wrangler kv namespace create PUBLISHED_POSTS
+
+[vars]
+GEMINI_MODEL = "gemini-2.0-flash"
+LINKEDIN_PERSON_URN = "urn:li:person:iDubY7iod-"
+LINKEDIN_CLIENT_ID = "77dbblrordcqtp"
+RESEND_TO_EMAIL = "alejndev@gmail.com"
+
+# Secrets (setear con wrangler secret put):
+#   wrangler secret put GEMINI_API_KEY
+#   wrangler secret put LINKEDIN_CLIENT_SECRET
+#
+# Tokens OAuth (se guardan solos en KV tras visitar /auth):
+#   access_token  → rota automáticamente cada ~60 días
+#   refresh_token → dura 1 año, se renueva solo si hay actividad
